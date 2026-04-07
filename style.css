@@ -1,0 +1,658 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap');
+
+/* ============================================
+ BREAKPOINTS
+ mobile-first base: 320px and up (default)
+ tablet: @media (min-width: 600px)
+ desktop: @media (min-width: 1024px)
+ ============================================ */
+
+:root {
+  --primary-1: #035ebf;
+  --primary-2: #28a745;
+  --accent-1: #fd7e14;
+  --accent-2: #6f42c1;
+  --grey-1: #f8f9fa;
+  --grey-2: #6c757d;
+  --grey-3: #343a40;
+  --cobalt: #0047AB;
+  --white: #ffffff;
+  --off-white: #fafafa;
+  --stripe-even: #f0f0f0;
+  --placeholder: #bbbbbb;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Roboto', sans-serif;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 3rem;
+  --header-bg: var(--primary-1);
+  --header-color: var(--grey-1);
+  --header-padding: var(--space-lg);
+  --nav-bg: var(--grey-1);
+  --nav-color: var(--grey-3);
+  --nav-padding: var(--space-md);
+  --main-bg: var(--grey-1);
+  --main-color: var(--grey-3);
+  --main-padding: var(--space-lg);
+  --footer-bg: var(--grey-2);
+  --footer-color: var(--grey-1);
+  --footer-padding: var(--space-md);
+  --text-color: var(--grey-3);
+  --heading-color: var(--primary-1);
+  --small-color: var(--grey-2);
+  --blockquote-color: var(--accent-2);
+  --code-color: var(--accent-1);
+  --caption-color: var(--grey-2);
+}
+
+/* --- Global Reset & Base Styles --- */
+html {
+  font-size: 62.5%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  /* box-sizing on *: padding/border included in total width, prevents overflow */
+}
+
+body {
+  margin: 0;
+  /* margin: 0 on body — removes default browser gap between body edge and viewport */
+  padding: var(--space-md);
+  /* padding: adds inner breathing room without affecting the outer layout */
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--grey-1);
+}
+
+/* --- Typography (Mobile First) --- */
+h1 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  line-height: 1.2;
+  color: #000000;
+  margin-bottom: var(--space-sm);
+  /* margin-bottom on h1: pushes the next element away — space lives outside the heading box */
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  line-height: 1.3;
+  color: var(--cobalt);
+  margin-bottom: var(--space-sm);
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: var(--cobalt);
+  margin-bottom: var(--space-sm);
+  position: relative;
+  padding-left: 1.2rem;
+  /* padding-left on h3: shifts text inward to make room for the ::before accent bar */
+}
+
+h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1.6rem;
+  background-color: var(--accent-1);
+  border-radius: 2px;
+}
+
+h4 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--cobalt);
+  margin-bottom: var(--space-sm);
+}
+
+p {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin-bottom: var(--space-sm);
+}
+
+small {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--small-color);
+}
+
+blockquote {
+  font-size: 1.8rem;
+  line-height: 1.5;
+  color: var(--blockquote-color);
+  border-left: 4px solid var(--accent-2);
+  padding-left: var(--space-sm);
+  /* padding-left: keeps text from touching the left border — space is inside the element */
+  margin: var(--space-md) 0;
+  /* margin top/bottom: separates the blockquote from surrounding siblings */
+  font-style: italic;
+  position: relative;
+}
+
+blockquote::before {
+  content: '\201C';
+  position: absolute;
+  left: -1.5rem;
+  top: -0.5rem;
+  font-size: 4rem;
+  color: var(--accent-2);
+  opacity: 0.3;
+}
+
+code {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--code-color);
+  background-color: var(--grey-1);
+  padding: 0.2rem 0.4rem;
+  /* padding: inner spacing so the background highlight has room around the text */
+  border-radius: 3px;
+}
+
+caption {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--caption-color);
+  font-weight: bold;
+  margin-bottom: var(--space-sm);
+}
+
+/* --- Images (Responsive by default) --- */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Replaces deprecated align="left" HTML attribute */
+.img-float-left {
+  float: left;
+  margin-right: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+figure {
+  margin-bottom: var(--space-md);
+}
+
+figcaption {
+  font-style: italic;
+  color: var(--grey-2);
+}
+
+/* --- Links --- */
+a:link {
+  color: var(--primary-1);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--accent-1);
+  text-decoration: none;
+}
+
+a:active {
+  color: var(--primary-2);
+  text-decoration: underline;
+}
+
+/* --- Lists --- */
+ul, ol {
+  padding-left: var(--space-md);
+}
+
+ul li:first-child {
+  margin-top: 0;
+  /* :first-child: removes unwanted top margin from the very first list item */
+}
+
+ul li:last-child {
+  margin-bottom: 0;
+  /* :last-child: removes unwanted bottom margin from the very last list item */
+}
+
+ol li:first-child {
+  margin-top: 0;
+}
+
+ol li:last-child {
+  margin-bottom: 0;
+}
+
+dl {
+  margin-bottom: var(--space-md);
+}
+
+dt {
+  font-weight: bold;
+  color: var(--primary-1);
+}
+
+dd {
+  margin-left: var(--space-md);
+}
+
+/* --- Tables --- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: var(--space-md);
+}
+
+th, td {
+  border: 1px solid var(--grey-2);
+  padding: var(--space-sm);
+  /* padding: inner cell spacing keeps text from touching the cell borders */
+  text-align: left;
+}
+
+th {
+  background-color: var(--primary-1);
+  color: var(--grey-1);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--stripe-even);
+}
+
+tbody tr:nth-child(odd) {
+  background-color: var(--white);
+}
+
+/* --- Forms (Mobile First) --- */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+fieldset {
+  border: 2px solid var(--grey-2);
+  border-left: 4px solid var(--accent-1);
+  padding: var(--space-md);
+  /* padding: inner spacing pushes form fields away from the fieldset border */
+  margin-bottom: var(--space-md);
+  /* margin-bottom: creates outer gap between fieldset and whatever follows it */
+  border-radius: 4px;
+  background-color: var(--off-white);
+}
+
+legend {
+  font-weight: bold;
+  color: var(--primary-1);
+  padding: 0 0.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--grey-2);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  background-color: var(--white);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(253, 126, 20, 0.2);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--placeholder);
+}
+
+/* Checkboxes, radios and range should not stretch full width */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  width: auto;
+}
+
+button {
+  background-color: var(--primary-2);
+  color: var(--grey-1);
+  border: none;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.6rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+button:hover {
+  background-color: var(--accent-1);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+address {
+  font-style: normal;
+}
+
+cite {
+  display: block;
+  text-align: right;
+  margin-top: var(--space-sm);
+  font-weight: bold;
+}
+
+dfn {
+  font-style: italic;
+  color: var(--accent-1);
+}
+
+mark {
+  background-color: var(--accent-2);
+  color: var(--grey-1);
+  padding: 0 2px;
+}
+
+abbr {
+  cursor: help;
+}
+
+sup, sub {
+  font-size: 0.8em;
+}
+
+/* ============================================
+ HEADER (Mobile First - Single Column)
+ ============================================ */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  background-color: var(--header-bg);
+  color: var(--header-color);
+  padding: var(--header-padding);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+header h1 {
+  color: var(--white);
+}
+
+header p {
+  color: var(--grey-1);
+}
+
+.header__text {
+  max-width: 100%;
+}
+
+.header__image {
+  width: min(220px, 100%);
+  border-radius: 50%;
+  border: 4px solid var(--grey-1);
+}
+
+/* ============================================
+ NAVIGATION (Mobile First - Vertical Stack)
+ ============================================ */
+nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+  background-color: var(--nav-bg);
+  color: var(--nav-color);
+  padding: var(--nav-padding);
+  margin-bottom: var(--space-md);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav .site-brand {
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--primary-1);
+}
+
+nav .site-brand a {
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--primary-2);
+  text-decoration: none;
+  display: block;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+nav li {
+  width: 100%;
+}
+
+nav a {
+  color: var(--nav-color);
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  transition: color 0.2s, background-color 0.2s;
+  display: block;
+}
+
+nav a:hover {
+  background-color: var(--primary-1);
+  color: var(--grey-1);
+}
+
+nav a.active {
+  background-color: var(--accent-1);
+  color: var(--grey-1);
+  border-bottom: none;
+}
+
+/* ============================================
+ MAIN & SECTIONS
+ ============================================ */
+main {
+  background-color: var(--main-bg);
+  color: var(--main-color);
+  padding: var(--main-padding);
+  margin-bottom: var(--space-lg);
+}
+
+section {
+  background-color: var(--grey-1);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+ CARDS (Mobile First - Single Column)
+ ============================================ */
+.page-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: var(--space-md);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+}
+
+.card.featured {
+  grid-column: auto;
+}
+
+/* ============================================
+ SKILLS GRID (Mobile First - Single Column)
+ ============================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.skills-grid > h2 {
+  grid-column: 1 / -1;
+}
+
+.skills-main,
+.skills-sidebar {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.skills-sidebar {
+  display: none;
+}
+
+.skills-sidebar .sidebar-box {
+  padding: var(--space-sm);
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================
+ FOOTER
+ ============================================ */
+footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-color);
+  padding: var(--footer-padding);
+  text-align: center;
+  margin-top: var(--space-lg);
+  border-top: 1px solid var(--grey-2);
+}
+
+/* ============================================
+ TABLET BREAKPOINT (600px and up)
+ ============================================ */
+@media (min-width: 600px) {
+  h1 { font-size: 2.8rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.8rem; }
+  h4 { font-size: 1.6rem; }
+
+  header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .header__text {
+    max-width: 55rem;
+  }
+
+  nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  nav .site-brand {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  nav ul {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: var(--space-md);
+  }
+
+  nav li { width: auto; }
+
+  nav a { padding: 0.5rem 1rem; }
+
+  nav a.active {
+    background-color: transparent;
+    color: var(--primary-1);
+    border-bottom: 3px solid var(--accent-1);
+    padding-bottom: 0.4rem;
+  }
+
+  .page-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card.featured { grid-column: auto; }
+
+  .skills-grid {
+    grid-template-columns: 1fr 280px;
+  }
+
+  .skills-sidebar { display: grid; }
+}
+
+/* ============================================
+ DESKTOP BREAKPOINT (1024px and up)
+ ============================================ */
+@media (min-width: 1024px) {
+  h1 { font-size: 3.2rem; }
+  h2 { font-size: 2.4rem; }
+  h3 { font-size: 2rem; }
+  h4 { font-size: 1.8rem; }
+
+  .page-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card.featured { grid-column: span 3; }
+
+  .skills-grid {
+    grid-template-columns: 1fr 280px;
+  }
+
+  .skills-sidebar { display: grid; }
+}

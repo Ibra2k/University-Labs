@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic Record">
+  <title>Academic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header__text">
+    <h1>Academic Record</h1>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="academic.html" class="active">Academic</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="results">
+    <table border="1" cellpadding="8" cellspacing="0">
+      <caption>Year 2 Academic Results</caption>
+
+      <thead>
+        <tr>
+          <th scope="col" colspan="2">Semester 1 &amp; 2</th>
+          <th scope="col">Credits</th>
+          <th scope="col">Grade</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- rowspan used here to group Mathematics and Programming under the same "Core" label -->
+        <tr>
+          <th scope="row" rowspan="2">Core</th>
+          <td>Mathematics</td>
+          <td>30</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td>Programming</td>
+          <td>30</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <th scope="row">Elective</th>
+          <td>Networking</td>
+          <td>30</td>
+          <td>B+</td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <td colspan="2">Total</td>
+          <td><strong>90</strong></td>
+          <td>-</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <small>&copy; 2026 Ibrahim. All rights reserved.</small>
+</footer>
+</body>
+</html>
